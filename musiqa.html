@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Audio Player</title>
+    <link rel="stylesheet" type="text/css" href="b.css">
+</head>
+
+<body>
+
+    <div class="visualizer">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="progress-container">
+        <span id="currentTime">0:00</span>
+        <input type="range" id="progress" value="0">
+        <span id="duration">3:00</span>
+    </div>
+
+    <div class="controls">
+        <button class="btn small active">🔀</button>
+        <button class="btn">⏮️</button>
+        <button class="btn play" id="playBtn">▶️</button>
+        <button class="btn">⏭️</button>
+        <button class="btn small">🔁</button>
+    </div>
+
+    <audio id="audio">
+        <source src="1b.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const audio = document.getElementById("audio");
+        const playBtn = document.getElementById("playBtn");
+        const progress = document.getElementById("progress");
+        const currentTime = document.getElementById("currentTime");
+        const duration = document.getElementById("duration");
+
+        playBtn.onclick = () => {
+            if (audio.paused) {
+                audio.play();
+                playBtn.textContent = "⏸️";
+            } else {
+                audio.pause();
+                playBtn.textContent = "▶️";
+            }     
+        };
+
+            /* AUDIO YUKLANGANDA UZUNLIK KO‘RSATISH */
+            audio.onloadedmetadata = () => {
+                progress.max = audio.duration;
+                duration.textContent = format(audio.duration);
+            };
+
+            /* PROGRESS BAR HARAKATLANISHI */
+            audio.ontimeupdate = () => {
+                progress.value = audio.currentTime;
+                currentTime.textContent = format(audio.currentTime);
+            };
+
+            /* DRAG QILGANDA QO‘SHIQNI OLDINGA O‘TKAZISH */
+            progress.oninput = () => {
+                audio.currentTime = progress.value;
+            };
+
+            /* FORMATTER: 65 → 1:05 */
+            function format(sec) {
+                let m = Math.floor(sec / 60);
+                let s = Math.floor(sec % 60);
+                return `${m}:${s < 10 ? "0" + s : s}`;
+            }
+
+</script>
+
+</body>
+</html>
+
